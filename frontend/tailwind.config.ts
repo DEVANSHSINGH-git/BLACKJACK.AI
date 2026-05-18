@@ -1,0 +1,206 @@
+import type { Config } from "tailwindcss";
+
+const config: Config = {
+  darkMode: "class",
+  content: ["./src/**/*.{js,ts,jsx,tsx,mdx}"],
+  theme: {
+    extend: {
+      colors: {
+        brand: {
+          primary: "#6C63FF",
+          secondary: "#00D9FF",
+          accent: "#FF6B6B",
+          gold: "#FFD700",
+          "gold-dark": "#B8860B",
+          "gold-light": "#FFED4A",
+          emerald: "#10B981",
+          crimson: "#DC143C",
+        },
+        table: {
+          felt: "#0B5D1E",
+          "felt-light": "#0F7B2F",
+          "felt-dark": "#073D14",
+          border: "#2A7F4B",
+          rail: "#5C3317",
+          "rail-light": "#8B6914",
+          dark: "#060E1A",
+        },
+        card: {
+          red: "#DC2626",
+          black: "#111827",
+          back: "#1A365D",
+          "back-pattern": "#234876",
+          face: "#FFFEF7",
+        },
+        casino: {
+          black: "#0A0A0F",
+          dark: "#0F1117",
+          charcoal: "#1A1B23",
+          surface: "#22232E",
+          elevated: "#2D2E3A",
+          border: "#3A3B4A",
+          "border-gold": "rgba(255, 215, 0, 0.3)",
+          neon: "#00FF88",
+          "neon-blue": "#00BFFF",
+          "neon-purple": "#8B5CF6",
+        },
+        ui: {
+          bg: "#0A0A0F",
+          surface: "#1A1B23",
+          elevated: "#2D2E3A",
+          border: "#3A3B4A",
+          text: "#F0E6D3",
+          muted: "#8B8175",
+          "warm-white": "#F5E6D0",
+        },
+      },
+      fontFamily: {
+        sans: ["var(--font-inter)", "Inter", "system-ui", "sans-serif"],
+        display: ["var(--font-orbitron)", "Orbitron", "monospace"],
+        serif: ["var(--font-playfair)", "Playfair Display", "Georgia", "serif"],
+        mono: ["JetBrains Mono", "monospace"],
+      },
+      animation: {
+        "card-deal": "cardDeal 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "card-flip": "cardFlip 0.8s ease-in-out",
+        "chip-bounce": "chipBounce 0.6s ease-in-out",
+        "chip-stack": "chipStack 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "chip-slide": "chipSlide 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)",
+        "pulse-glow": "pulseGlow 2s ease-in-out infinite",
+        "pulse-gold": "pulseGold 3s ease-in-out infinite",
+        "pulse-neon": "pulseNeon 2s ease-in-out infinite",
+        "slide-up": "slideUp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "slide-down": "slideDown 0.3s ease-out",
+        "fade-in": "fadeIn 0.4s ease-out",
+        "shimmer": "shimmer 2s linear infinite",
+        "float": "float 6s ease-in-out infinite",
+        "glow-breathe": "glowBreathe 4s ease-in-out infinite",
+        "spin-slow": "spin 8s linear infinite",
+        "bounce-subtle": "bounceSubtle 2s ease-in-out infinite",
+        "sparkle": "sparkle 1.5s ease-in-out infinite",
+        "dealer-think": "dealerThink 1.5s ease-in-out infinite",
+        "win-celebrate": "winCelebrate 0.6s cubic-bezier(0.34, 1.56, 0.64, 1)",
+        "bust-shake": "bustShake 0.5s ease-in-out",
+        "score-pop": "scorePop 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)",
+      },
+      keyframes: {
+        cardDeal: {
+          "0%": { transform: "translateY(-200px) translateX(100px) rotateY(180deg) scale(0.3)", opacity: "0" },
+          "60%": { transform: "translateY(10px) translateX(0) rotateY(20deg) scale(1.05)", opacity: "1" },
+          "100%": { transform: "translateY(0) translateX(0) rotateY(0) scale(1)", opacity: "1" },
+        },
+        cardFlip: {
+          "0%": { transform: "rotateY(0deg)" },
+          "50%": { transform: "rotateY(90deg)" },
+          "100%": { transform: "rotateY(0deg)" },
+        },
+        chipBounce: {
+          "0%, 100%": { transform: "translateY(0) scale(1)" },
+          "50%": { transform: "translateY(-15px) scale(1.1)" },
+        },
+        chipStack: {
+          "0%": { transform: "translateY(-60px) scale(0.5)", opacity: "0" },
+          "70%": { transform: "translateY(5px) scale(1.05)", opacity: "1" },
+          "100%": { transform: "translateY(0) scale(1)", opacity: "1" },
+        },
+        chipSlide: {
+          "0%": { transform: "translateY(0) translateX(0)", opacity: "1" },
+          "100%": { transform: "translateY(-100px) translateX(50px)", opacity: "0" },
+        },
+        pulseGlow: {
+          "0%, 100%": { boxShadow: "0 0 5px rgba(108, 99, 255, 0.5), 0 0 10px rgba(108, 99, 255, 0.2)" },
+          "50%": { boxShadow: "0 0 20px rgba(108, 99, 255, 0.8), 0 0 40px rgba(108, 99, 255, 0.4)" },
+        },
+        pulseGold: {
+          "0%, 100%": { boxShadow: "0 0 10px rgba(255, 215, 0, 0.3), 0 0 20px rgba(255, 215, 0, 0.1)" },
+          "50%": { boxShadow: "0 0 30px rgba(255, 215, 0, 0.6), 0 0 60px rgba(255, 215, 0, 0.3), 0 0 90px rgba(255, 215, 0, 0.1)" },
+        },
+        pulseNeon: {
+          "0%, 100%": { textShadow: "0 0 5px #00FF88, 0 0 10px #00FF88, 0 0 20px #00FF88" },
+          "50%": { textShadow: "0 0 10px #00FF88, 0 0 20px #00FF88, 0 0 40px #00FF88, 0 0 60px #00FF88" },
+        },
+        slideUp: {
+          "0%": { transform: "translateY(30px)", opacity: "0" },
+          "100%": { transform: "translateY(0)", opacity: "1" },
+        },
+        slideDown: {
+          "0%": { transform: "translateY(-20px)", opacity: "0" },
+          "100%": { transform: "translateY(0)", opacity: "1" },
+        },
+        fadeIn: {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+        shimmer: {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
+        },
+        float: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-10px)" },
+        },
+        glowBreathe: {
+          "0%, 100%": { opacity: "0.6", filter: "brightness(1)" },
+          "50%": { opacity: "1", filter: "brightness(1.3)" },
+        },
+        bounceSubtle: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "50%": { transform: "translateY(-5px)" },
+        },
+        sparkle: {
+          "0%, 100%": { opacity: "0", transform: "scale(0) rotate(0deg)" },
+          "50%": { opacity: "1", transform: "scale(1) rotate(180deg)" },
+        },
+        dealerThink: {
+          "0%, 100%": { transform: "translateY(0)" },
+          "30%": { transform: "translateY(-3px)" },
+          "60%": { transform: "translateY(2px)" },
+        },
+        winCelebrate: {
+          "0%": { transform: "scale(1)" },
+          "30%": { transform: "scale(1.15)" },
+          "60%": { transform: "scale(0.95)" },
+          "100%": { transform: "scale(1)" },
+        },
+        bustShake: {
+          "0%, 100%": { transform: "translateX(0)" },
+          "20%": { transform: "translateX(-8px) rotate(-2deg)" },
+          "40%": { transform: "translateX(8px) rotate(2deg)" },
+          "60%": { transform: "translateX(-5px) rotate(-1deg)" },
+          "80%": { transform: "translateX(5px) rotate(1deg)" },
+        },
+        scorePop: {
+          "0%": { transform: "scale(0.5)", opacity: "0" },
+          "70%": { transform: "scale(1.2)" },
+          "100%": { transform: "scale(1)", opacity: "1" },
+        },
+      },
+      backgroundImage: {
+        "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
+        "casino-gradient": "linear-gradient(135deg, #0A0A0F 0%, #12131D 30%, #0A0A0F 60%, #12131D 100%)",
+        "gold-gradient": "linear-gradient(135deg, #FFD700 0%, #FFA500 50%, #FFD700 100%)",
+        "felt-gradient": "radial-gradient(ellipse at center, #0F7B2F 0%, #0B5D1E 40%, #073D14 100%)",
+        "card-back": "repeating-linear-gradient(45deg, #1A365D, #1A365D 10px, #234876 10px, #234876 20px)",
+        "shimmer-gradient": "linear-gradient(90deg, transparent 0%, rgba(255,215,0,0.15) 50%, transparent 100%)",
+      },
+      boxShadow: {
+        "casino": "0 0 30px rgba(0,0,0,0.5), inset 0 0 30px rgba(0,0,0,0.2)",
+        "gold": "0 0 15px rgba(255, 215, 0, 0.3), 0 0 30px rgba(255, 215, 0, 0.1)",
+        "gold-intense": "0 0 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.3), 0 0 60px rgba(255, 215, 0, 0.1)",
+        "neon": "0 0 10px rgba(108, 99, 255, 0.5), 0 0 20px rgba(108, 99, 255, 0.3)",
+        "card": "0 4px 15px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3)",
+        "card-active": "0 4px 20px rgba(255, 215, 0, 0.3), 0 0 40px rgba(255, 215, 0, 0.1)",
+        "chip": "0 3px 10px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.2)",
+        "felt": "inset 0 0 100px rgba(0, 0, 0, 0.4), inset 0 0 50px rgba(0, 0, 0, 0.2)",
+        "inner-glow": "inset 0 0 30px rgba(255, 215, 0, 0.1)",
+      },
+      dropShadow: {
+        "gold": "0 0 10px rgba(255, 215, 0, 0.5)",
+        "neon": "0 0 10px rgba(0, 255, 136, 0.5)",
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;

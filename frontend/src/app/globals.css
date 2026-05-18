@@ -1,0 +1,249 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --gold: #FFD700;
+    --gold-dark: #B8860B;
+    --gold-light: #FFED4A;
+    --felt: #0B5D1E;
+    --casino-black: #0A0A0F;
+    --neon-green: #00FF88;
+    --neon-blue: #00BFFF;
+  }
+
+  * {
+    border-color: rgba(58, 59, 74, 0.3);
+  }
+
+  body {
+    @apply bg-casino-black text-ui-warm-white antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    background: #0A0A0F;
+    overflow-x: hidden;
+  }
+
+  /* Custom scrollbar — gold themed */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0A0A0F; }
+  ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #FFD700, #B8860B); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #FFD700; }
+}
+
+@layer components {
+  /* ═══════ Glass Panels ═══════ */
+  .glass-panel {
+    @apply bg-casino-surface/60 backdrop-blur-xl border border-casino-border-gold rounded-2xl;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 215, 0, 0.05);
+  }
+
+  .glass-panel-gold {
+    @apply backdrop-blur-xl rounded-2xl;
+    background: linear-gradient(135deg, rgba(255, 215, 0, 0.08) 0%, rgba(184, 134, 11, 0.05) 100%);
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 215, 0, 0.1);
+  }
+
+  /* ═══════ Neon & Glow Effects ═══════ */
+  .neon-glow {
+    box-shadow: 0 0 10px rgba(108, 99, 255, 0.3),
+                0 0 30px rgba(108, 99, 255, 0.15),
+                0 0 60px rgba(108, 99, 255, 0.05),
+                inset 0 0 10px rgba(108, 99, 255, 0.05);
+  }
+
+  .neon-glow-gold {
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3),
+                0 0 30px rgba(255, 215, 0, 0.15),
+                0 0 60px rgba(255, 215, 0, 0.05);
+  }
+
+  .neon-text-gold {
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.5),
+                 0 0 20px rgba(255, 215, 0, 0.3),
+                 0 0 40px rgba(255, 215, 0, 0.1);
+  }
+
+  .neon-text-green {
+    text-shadow: 0 0 10px rgba(0, 255, 136, 0.5),
+                 0 0 20px rgba(0, 255, 136, 0.3);
+  }
+
+  /* ═══════ Card Styles ═══════ */
+  .card-shadow {
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5),
+                0 2px 8px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+
+  .card-back-pattern {
+    background: repeating-conic-gradient(
+      #1A365D 0% 25%, #234876 0% 50%
+    ) 50% / 12px 12px;
+    border: 2px solid rgba(255, 215, 0, 0.15);
+  }
+
+  .card-face {
+    background: linear-gradient(135deg, #FFFEF7 0%, #F5F0E8 100%);
+  }
+
+  /* ═══════ Felt Table ═══════ */
+  .felt-surface {
+    background: radial-gradient(ellipse at 50% 50%, #0F7B2F 0%, #0B5D1E 35%, #073D14 70%, #052E0F 100%);
+    box-shadow: inset 0 0 100px rgba(0, 0, 0, 0.4), inset 0 0 50px rgba(0, 0, 0, 0.2);
+    position: relative;
+  }
+
+  .felt-surface::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23000000' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  /* ═══════ Text Gradients ═══════ */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #6C63FF 0%, #00D9FF 100%);
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #FFD700 0%, #FFA500 30%, #FFD700 60%, #FFED4A 100%);
+  }
+
+  .text-gradient-premium {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #FFD700 0%, #FFF8DC 30%, #FFD700 60%, #B8860B 100%);
+    background-size: 200% auto;
+    animation: shimmer 3s linear infinite;
+  }
+
+  /* ═══════ Chip Styles ═══════ */
+  .chip {
+    @apply rounded-full relative;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.3), inset 0 -2px 4px rgba(0, 0, 0, 0.3);
+  }
+
+  .chip::after {
+    content: '';
+    @apply absolute inset-1 rounded-full;
+    border: 2px dashed rgba(255, 255, 255, 0.3);
+  }
+
+  /* ═══════ Button Styles ═══════ */
+  .btn-casino {
+    @apply relative px-8 py-3 font-semibold rounded-xl transition-all duration-300 overflow-hidden;
+    background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+    color: #0A0A0F;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3), 0 0 30px rgba(255, 215, 0, 0.1);
+  }
+
+  .btn-casino:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5), 0 0 40px rgba(255, 215, 0, 0.2);
+  }
+
+  .btn-casino:active {
+    transform: translateY(0);
+  }
+
+  .btn-casino::before {
+    content: '';
+    @apply absolute inset-0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.5s;
+  }
+
+  .btn-casino:hover::before {
+    transform: translateX(100%);
+  }
+
+  .btn-action {
+    @apply relative px-6 py-3 font-bold rounded-xl transition-all duration-200 uppercase tracking-wider text-sm;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
+
+  .btn-action:hover {
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  .btn-action:active {
+    transform: translateY(1px) scale(0.98);
+  }
+
+  /* ═══════ Casino Table Shape ═══════ */
+  .table-shape {
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    border: 8px solid #5C3317;
+    box-shadow:
+      0 0 0 4px #8B6914,
+      0 0 0 8px #5C3317,
+      0 0 40px rgba(0, 0, 0, 0.5),
+      inset 0 0 60px rgba(0, 0, 0, 0.3);
+    position: relative;
+  }
+
+  .table-shape::before {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: inherit;
+    border: 2px solid rgba(255, 215, 0, 0.15);
+    pointer-events: none;
+  }
+
+  /* ═══════ Ambient Particles ═══════ */
+  .ambient-glow {
+    position: fixed;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ═══════ Shimmer Effect ═══════ */
+  .shimmer-effect {
+    background: linear-gradient(90deg, transparent 0%, rgba(255, 215, 0, 0.08) 50%, transparent 100%);
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+
+  /* ═══════ Avatar Ring ═══════ */
+  .avatar-ring {
+    @apply rounded-full p-0.5;
+    background: conic-gradient(from 0deg, #FFD700, #FFA500, #FF6347, #8B5CF6, #00D9FF, #00FF88, #FFD700);
+    animation: spin 8s linear infinite;
+  }
+
+  .avatar-ring-active {
+    @apply rounded-full p-0.5;
+    background: conic-gradient(from 0deg, #FFD700, #00FF88, #FFD700);
+    animation: spin 3s linear infinite;
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.5);
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
+}
